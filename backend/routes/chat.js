@@ -28,15 +28,6 @@ chatRouter.post('/', async (req, res) => {
 
   let assembled = '';
 
-  // TEMP DEBUG LOGGER - delete this line once the API issue is diagnosed
-  console.log('[DEBUG] calling OpenAI with', {
-    model: process.env.OPENAI_MODEL,
-    baseURL: process.env.OPENAI_BASE_URL,
-    apiKeySet: Boolean(process.env.OPENAI_API_KEY),
-    characterId,
-    messageCount: messages.length,
-  });
-
   try {
     const stream = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL,
@@ -53,15 +44,10 @@ chatRouter.post('/', async (req, res) => {
       }
     }
 
-    // TEMP DEBUG LOGGER - delete this line once the API issue is diagnosed
-    console.log('[DEBUG] OpenAI response complete, length:', assembled.length);
-
     await logMessage({ characterId, role: 'assistant', content: assembled });
     res.write('data: [DONE]\n\n');
     res.end();
   } catch (err) {
-    // TEMP DEBUG LOGGER - the line below is more verbose than the permanent one below it
-    console.error('[DEBUG] OpenAI error status/message:', err.status, err.message);
     console.error('OpenAI streaming error:', err);
     res.write(`data: ${JSON.stringify({ error: 'Something went wrong talking to OpenAI.' })}\n\n`);
     res.end();
