@@ -39,6 +39,10 @@ const emit = defineEmits(['select', 'close']);
   position: relative;
   max-width: 720px;
   margin: 0 auto;
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 2rem 1rem;
   text-align: center;
 }

@@ -31,7 +31,8 @@ chatRouter.post('/', async (req, res) => {
   try {
     const stream = await openai.chat.completions.create({
       model: process.env.OPENAI_MODEL,
-      temperature: Number(process.env.OPENAI_TEMPERATURE),
+      temperature: character.temperature,
+      max_completion_tokens: Number(process.env.OPENAI_MAX_TOKENS),
       messages: [{ role: 'system', content: character.systemPrompt }, ...messages],
       stream: true,
     });

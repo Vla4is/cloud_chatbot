@@ -25,8 +25,9 @@ All OpenAI-related config is environment-driven — nothing hardcoded:
 - `OPENAI_API_KEY`
 - `OPENAI_BASE_URL`
 - `OPENAI_MODEL`
-- `OPENAI_TEMPERATURE`
 - `PORT`
+
+Temperature is per-character, not environment-driven — see Character System below.
 
 The API key is never exposed to the frontend. All OpenAI calls happen server-side; the
 frontend only talks to the Express backend.
@@ -40,14 +41,16 @@ Characters live in one file: `backend/characters.json`, an array of objects:
     "name": "Assistant",
     "description": "A helpful, general-purpose AI assistant.",
     "systemPrompt": "You are a helpful, friendly, general-purpose assistant.",
-    "avatar": "generic.png"
+    "avatar": "generic.png",
+    "temperature": 0.7
   },
   {
     "id": "wizard",
     "name": "Merlin the Wizard",
     "description": "A wise old wizard who speaks in riddles.",
     "systemPrompt": "You are Merlin, an ancient wizard who speaks only in riddles...",
-    "avatar": "wizard.png"
+    "avatar": "wizard.png",
+    "temperature": 1.0
   }
 ]
 ```
@@ -55,6 +58,9 @@ Characters live in one file: `backend/characters.json`, an array of objects:
 - `systemPrompt` is sent to OpenAI as the system message — never shown to the user.
 - `avatar` is an image filename resolved against `backend/public/avatars/`, served
   statically and referenced by the frontend.
+- `temperature` is the OpenAI sampling temperature used for that character's replies —
+  set per character instead of globally, since a wizard and a strict assistant call for
+  different creativity levels.
 - The **first character in the array is the default**, auto-selected on page load —
   acting as the generic/no-persona option.
 - Backend exposes `GET /api/characters` for the frontend to fetch the full list.

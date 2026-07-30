@@ -7,14 +7,20 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
   background: #f3f4f6;
   color: #1f2328;
 }
 
 #app {
-  min-height: 100vh;
+  height: 100%;
+  overflow: hidden;
 }
 
 button {

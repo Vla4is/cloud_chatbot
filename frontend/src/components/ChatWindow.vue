@@ -104,6 +104,8 @@ function clearChat() {
   max-width: 720px;
   margin: 0 auto;
   height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
 }
@@ -111,39 +113,53 @@ function clearChat() {
 .chat-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem;
+  gap: 1.2rem;
+  padding: 1.5rem 1.8rem;
   border-bottom: 1px solid #ddd;
+  flex-shrink: 0;
+  min-width: 0;
 }
 
 .chat-header .avatar {
-  width: 40px;
-  height: 40px;
+  width: 67px;
+  height: 67px;
   border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .header-text {
   flex: 1;
   text-align: left;
+  min-width: 0;
 }
 
 .header-text .name {
   font-weight: 600;
+  font-size: 1.38rem;
+  line-height: 1.3;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .header-text .description {
-  font-size: 0.8rem;
+  font-size: 1.05rem;
   color: #666;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .change-btn,
 .clear-btn {
-  font-size: 0.8rem;
-  padding: 0.4rem 0.75rem;
+  font-size: 1.02rem;
+  padding: 0.66rem 1.2rem;
   border-radius: 8px;
   border: 1px solid #ccc;
   background: #fff;
   cursor: pointer;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .clear-btn {
@@ -157,7 +173,10 @@ function clearChat() {
 
 .messages {
   flex: 1;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   padding: 1rem;
   display: flex;
   flex-direction: column;
@@ -199,10 +218,13 @@ function clearChat() {
   gap: 0.5rem;
   padding: 1rem;
   border-top: 1px solid #ddd;
+  flex-shrink: 0;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
 }
 
 .composer input {
   flex: 1;
+  min-width: 0;
   padding: 0.6rem 0.8rem;
   border-radius: 8px;
   border: 1px solid #ccc;
@@ -221,5 +243,60 @@ function clearChat() {
 .composer button:disabled {
   background: #93b4ec;
   cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .chat-header {
+    gap: 0.9rem;
+    padding: 1.2rem;
+  }
+
+  .chat-header .avatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .header-text .name,
+  .header-text .description {
+    display: none;
+  }
+
+  .change-btn,
+  .clear-btn {
+    font-size: 0.9rem;
+    padding: 0.6rem 0.85rem;
+  }
+
+  .messages {
+    padding: 0.75rem;
+  }
+
+  .bubble {
+    max-width: 85%;
+  }
+
+  .composer {
+    padding: 0.6rem 0.75rem;
+    padding-bottom: calc(0.6rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* Smallest phones: keep the enlarged header from overflowing horizontally. */
+@media (max-width: 380px) {
+  .chat-header {
+    gap: 0.6rem;
+    padding: 1rem 0.75rem;
+  }
+
+  .chat-header .avatar {
+    width: 50px;
+    height: 50px;
+  }
+
+  .change-btn,
+  .clear-btn {
+    font-size: 0.8rem;
+    padding: 0.5rem 0.6rem;
+  }
 }
 </style>
